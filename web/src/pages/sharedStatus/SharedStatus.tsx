@@ -224,10 +224,10 @@ const SharedStatus = () => {
               components={[
                 <Link
                   underline
-                  href="https://whatslink.info"
+                  href="https://whatslink.link"
                   style={{ color: token.colorTextTertiary }}
                 >
-                  whatslink.info
+                  whatslink.link
                 </Link>,
               ]}
             ></Trans>

@@ -184,7 +184,7 @@ export const removeFromBlacklist = (links: string[], isDeleteFile = false) => {
 
 /* 
   get resource link from "WhatsLinks"
-  https://whatslink.info/
+  https://whatslink.link/
 */
 export interface GetLinkInfoFromWhatsLinkResponse {
   type: string; // The content type for the link
@@ -199,7 +199,7 @@ export interface GetLinkInfoFromWhatsLinkResponse {
   }[]; // List of content screenshots corresponding to the link
 }
 export const getLinkInfoFromWhatsLink = (link: string) => {
-  const client = axios.create({ baseURL: `https://whatslink.info/api/v1` });
+  const client = axios.create({ baseURL: `https://whatslink.link/api/v1` });
   return getAxiosWrapper(client)<GetLinkInfoFromWhatsLinkResponse>({
     url: `/link?url=${window.encodeURIComponent(link)}`,
     method: 'GET',

@@ -106,10 +106,10 @@ const WhatsLinkStatus = () => {
           components={[
             <Link
               underline
-              href="https://whatslink.info"
+              href="https://whatslink.link"
               style={{ color: token.colorPrimary }}
             >
-              whatslink.info
+              whatslink.link
             </Link>,
             <Link
               underline

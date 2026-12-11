@@ -181,7 +181,7 @@ func autoSharingLink(c *gin.Context) {
 
 // checkForbiddenRules check if the channel and the link are forbidden.
 //
-// The expensive whatslink.info lookup is executed asynchronously and its result
+// The expensive whatslink.link lookup is executed asynchronously and its result
 // (the forbidden decision) is persisted to MySQL, keyed by (channel_id,
 // original_link_hash). When a decision already exists it is returned
 // immediately. When it does not, this returns false (not forbidden) right away
@@ -273,12 +273,12 @@ type WhatsLinkInfo struct {
 }
 
 func queryLinkInfoByWhatsLinks(ctx context.Context, link string) (*WhatsLinkInfo, error) {
-	addr := fmt.Sprintf("https://whatslink.info/api/v1/link?url=%s", link)
+	addr := fmt.Sprintf("https://whatslink.link/api/v1/link?url=%s", link)
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, addr, nil)
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("referer", "https://whatslink.info/")
+	req.Header.Set("referer", "https://whatslink.link/")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, err
